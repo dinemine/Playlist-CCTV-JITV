@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>Siaran CCTV & Cuaca JITV</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='display.css') }}">
+</head>
+
+<body class="public-display">
+  <header class="display-header">
+    <div class="display-brand">
+      <span class="display-mark">J</span>
+      <div>
+        <p>JITV <span>/</span> PANTAUAN PUBLIK</p>
+        <h1>Informasi CCTV & Cuaca</h1>
+      </div>
+    </div>
+    <div class="live-indicator"><span></span> SIARAN LANGSUNG</div>
+  </header>
+
+  <main class="display-layout">
+    <section class="video-panel" aria-label="Video CCTV aktif">
+      <div class="video-heading">
+        <div>
+          <p class="section-kicker">KAMERA AKTIF</p>
+          <h2>Video sedang ditayangkan</h2>
+        </div>
+        <span id="camera-counter" class="camera-counter">-- / --</span>
+      </div>
+      <div class="video-frame">
+        <img id="display-video" alt="Siaran langsung CCTV" hidden>
+        <div id="video-message" class="video-message">Menunggu playlist CCTV aktif...</div>
+        <span class="video-watermark">JITV · CCTV</span>
+      </div>
+      <div class="video-footer">
+        <span id="camera-region">Menghubungkan ke kamera</span>
+        <span class="video-live-tag"><i></i> LIVE</span>
+      </div>
+    </section>
+
+    <aside class="weather-panel" aria-label="Informasi cuaca BMKG">
+      <div class="weather-heading">
+        <div>
+          <p class="section-kicker">PRAKIRAAN BMKG</p>
+          <h2>Cuaca lokasi kamera</h2>
+        </div>
+        <span class="weather-sun" aria-hidden="true">☀</span>
+      </div>
+      <p id="weather-area" class="weather-area">Menunggu kode wilayah kamera</p>
+      <div class="weather-main">
+        <span id="weather-temperature" class="weather-temperature">--°</span>
+        <span id="weather-icon" class="weather-icon" aria-hidden="true">⛅</span>
+      </div>
+      <p id="weather-description" class="weather-description">Memuat prakiraan cuaca...</p>
+      <div class="weather-metrics">
+        <div><span>Angin</span><strong id="weather-wind">--</strong></div>
+        <div><span>Kelembapan</span><strong id="weather-humidity">--</strong></div>
+      </div>
+      <div class="camera-alias-banner" aria-live="polite">
+        <span id="camera-name">Memuat kamera...</span>
+        <span class="camera-banner-tag"><i></i> CCTV AKTIF</span>
+      </div>
+      <p id="weather-error" class="weather-error" role="status" hidden></p>
+      <footer class="weather-footer">
+        <span>SUMBER DATA</span>
+        <strong>BMKG</strong>
+      </footer>
+    </aside>
+  </main>
+
+  <script src="{{ url_for('static', filename='display.js') }}"></script>
+</body>
+
+</html>

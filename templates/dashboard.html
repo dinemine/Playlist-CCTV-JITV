@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1217">
+  <title>Control Room CCTV</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="dashboard-body">
+  <header class="dashboard-header">
+    <div class="brand-lockup">
+      <span class="brand-mark" aria-hidden="true">J</span>
+      <div>
+        <p class="eyebrow">JITV <span>/</span> CONTROL ROOM</p>
+        <h1>CCTV JITV 24 JAM</h1>
+      </div>
+    </div>
+    <div class="header-tools">
+      <div class="status-bar">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Memuat status...</span>
+      </div>
+      <a class="logout" href="{{ url_for('logout') }}">Keluar</a>
+    </div>
+  </header>
+
+  <main class="dashboard-shell">
+    <section class="dashboard-welcome">
+      <div>
+        <p class="eyebrow">PUSAT PEMANTAUAN SIARAN</p>
+        <h2>Monitor CCTV, <span>tanpa jeda.</span></h2>
+        <p>Kelola sumber siaran dan pantau rotasi CCTV dari satu tempat.</p>
+      </div>
+      <div class="public-output-actions" aria-label="Tampilan publik">
+        <a
+          class="public-output-button weather-output-button"
+          href="{{ url_for('public_weather_display') }}"
+          target="_blank"
+          rel="noopener"
+        >Buka Cuaca</a>
+        <a
+          class="public-output-button alias-output-button"
+          href="{{ url_for('public_cctv_display') }}"
+          target="_blank"
+          rel="noopener"
+        >Buka Alias CCTV</a>
+      </div>
+    </section>
+
+    <section class="control-grid">
+      <section class="precision-panel dashboard-card">
+        <div class="card-heading">
+          <span class="card-index">01</span>
+          <div>
+            <p class="eyebrow">PENGATURAN SIARAN</p>
+            <h2>Kontrol rotasi</h2>
+          </div>
+        </div>
+
+        <p class="schedule-hint">
+          Impor playlist berformat <em>.xspf</em>. CCTV akan diputar bergiliran
+          mengikuti durasi yang ditentukan.
+        </p>
+
+        <div class="precision-status-row" aria-live="polite">
+          <span id="precision-dot" class="dot"></span>
+          <span id="cctv-status-text">Memuat status...</span>
+        </div>
+        <div id="cctv-detail" class="precision-detail"></div>
+        <div class="dwell-actions">
+          <label for="dwell-input">Durasi tiap CCTV <span>(detik)</span></label>
+          <div class="dwell-control">
+            <input id="dwell-input" type="number" min="5" max="3600" value="30">
+            <button id="btn-save-dwell">Simpan durasi</button>
+          </div>
+          <span id="dwell-note" class="chunk-size-saved-note"></span>
+        </div>
+      </section>
+
+      <section class="cctv-preview-panel dashboard-card">
+        <div class="cctv-preview-heading">
+          <div class="card-heading">
+            <span class="card-index">02</span>
+            <div>
+              <p class="eyebrow">MONITOR STREAM</p>
+              <h2>CCTV sedang ditayangkan</h2>
+            </div>
+          </div>
+          <span class="preview-live-badge">MJPEG</span>
+        </div>
+        <div class="cctv-preview-frame">
+          <img id="cctv-preview" alt="Preview CCTV yang sedang ditayangkan" hidden>
+          <div id="cctv-preview-message">Menunggu playlist CCTV aktif...</div>
+          <span class="preview-corner-label">JITV / CCTV</span>
+        </div>
+        <div class="preview-caption">
+          <span id="cctv-preview-label">Belum ada CCTV aktif</span>
+          <p>FFmpeg menyalurkan video ke browser. Jika tab lain meminta preview, sesi sebelumnya akan dihentikan.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="queue-panel dashboard-card">
+      <div class="section-title-row">
+        <div>
+          <p class="eyebrow">URUTAN TAYANG</p>
+          <h2>Rundown rotasi</h2>
+        </div>
+        <span class="section-note">Diputar otomatis</span>
+      </div>
+      <div class="queue-columns">
+        <div class="queue-col queue-played">
+          <h3>Sudah diputar</h3>
+          <ul id="queue-played" class="file-list queue-list"></ul>
+        </div>
+        <div class="queue-col queue-current">
+          <h3>Sedang ditayangkan</h3>
+          <ul id="queue-playing" class="file-list queue-list"></ul>
+          <div id="now-playing-timer" class="now-playing-timer"></div>
+        </div>
+        <div class="queue-col queue-next">
+          <h3>Berikutnya</h3>
+          <ul id="queue-upcoming" class="file-list queue-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="columns">
+      <div class="panel dashboard-card playlist-panel">
+        <div class="section-title-row">
+          <div>
+            <p class="eyebrow">SUMBER SIARAN</p>
+            <h2>Playlist CCTV tersimpan</h2>
+          </div>
+          <span class="card-index">03</span>
+        </div>
+        <div class="import-row">
+          <input type="file" id="import-xspf-input" accept=".xspf,application/xspf+xml" multiple>
+          <button id="btn-import-xspf">Impor XSPF</button>
+        </div>
+        <p class="import-hint">Pilih satu atau beberapa file XSPF. Nama playlist mengikuti judul file; URL yang tidak didukung atau duplikat akan dilewati.</p>
+        <span id="import-xspf-note" class="chunk-size-saved-note"></span>
+        <ul id="named-playlist-list" class="file-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <div id="rundown-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="rundown-title">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">DETAIL PLAYLIST</p>
+          <h3 id="rundown-title">Rundown Siaran</h3>
+        </div>
+        <button class="modal-close" id="btn-close-rundown" aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-summary" id="rundown-summary"></div>
+      <form id="manual-cctv-form" class="manual-cctv-form">
+        <div class="manual-cctv-heading">
+          <strong>Tambah CCTV ke daftar ini</strong>
+          <span>Data URL, alias, wilayah, dan ADM4 juga ditautkan ke daftar kamera.</span>
+        </div>
+        <div class="manual-cctv-fields">
+          <label>
+            URL stream
+            <input id="manual-cctv-url" type="text" placeholder="rtmp://server/path/kamera.stream" required>
+          </label>
+          <label>
+            Nama kamera <span>(title)</span>
+            <input id="manual-cctv-title" type="text" maxlength="120" placeholder="KameraBaru.stream" required>
+          </label>
+          <label>
+            Alias kamera
+            <input id="manual-cctv-alias" type="text" maxlength="120" placeholder="Nama untuk ditampilkan" required>
+          </label>
+          <label>
+            Wilayah
+            <input id="manual-cctv-region" type="text" maxlength="120" placeholder="Kabupaten / kecamatan" required>
+          </label>
+          <label>
+            Kode ADM4 BMKG
+            <input id="manual-cctv-adm4" type="text" maxlength="13" placeholder="34.02.08.2003" required>
+          </label>
+          <label>
+            Latitude <span>(opsional)</span>
+            <input id="manual-cctv-lat" type="text" inputmode="decimal" placeholder="-7.884563">
+          </label>
+          <label>
+            Longitude <span>(opsional)</span>
+            <input id="manual-cctv-lon" type="text" inputmode="decimal" placeholder="110.331229">
+          </label>
+        </div>
+        <div class="manual-cctv-actions">
+          <button id="btn-add-cctv-url" type="submit">Tambah dan tautkan kamera</button>
+          <span id="manual-cctv-note" class="chunk-size-saved-note" aria-live="polite"></span>
+        </div>
+      </form>
+      <div class="modal-body">
+        <table class="rundown-table">
+          <thead>
+            <tr>
+              <th class="col-time">No.</th>
+              <th class="col-label">Nama CCTV</th>
+              <th class="col-dur">Wilayah</th>
+              <th class="col-status">Status</th>
+              <th class="col-health">Kondisi CCTV</th>
+            </tr>
+          </thead>
+          <tbody id="rundown-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

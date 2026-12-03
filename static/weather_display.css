@@ -1,0 +1,126 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 22px;
+  background: #f3f5f8;
+  color: #172033;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.weather-card {
+  width: min(100%, 360px);
+  padding: 25px 26px 19px;
+  border: 1px solid #e8ebf0;
+  border-radius: 19px;
+  background: #fff;
+  box-shadow: 0 16px 44px rgba(24, 39, 75, 0.1);
+  text-align: center;
+}
+
+.weather-kicker {
+  margin: 0 0 10px;
+  color: #576579;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.weather-main {
+  display: flex;
+  min-height: 92px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.weather-temperature {
+  color: #1d2738;
+  font-size: clamp(52px, 15vw, 66px);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 1;
+}
+
+.weather-icon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.weather-alias {
+  margin: 10px 0 6px;
+  color: #1c2638;
+  font-size: clamp(19px, 5vw, 23px);
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.weather-description {
+  min-height: 21px;
+  margin: 0;
+  color: #667085;
+  font-size: 14px;
+}
+
+.weather-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 22px 0 16px;
+}
+
+.weather-metrics > div {
+  display: grid;
+  gap: 7px;
+  padding: 12px 8px;
+  border-radius: 11px;
+  background: #f5f7fa;
+}
+
+.metric-label {
+  color: #7a8494;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.weather-metrics strong {
+  color: #253247;
+  font-size: 14px;
+}
+
+.weather-state {
+  min-height: 16px;
+  margin: 0 0 10px;
+  color: #ad3b3b;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.weather-state:empty {
+  display: none;
+}
+
+.weather-card footer {
+  padding-top: 12px;
+  border-top: 1px solid #edf0f3;
+  color: #9aa2af;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.weather-card footer strong {
+  color: #2764a5;
+}

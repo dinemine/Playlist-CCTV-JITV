@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5f8">
+  <title>Cuaca CCTV</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='weather_display.css') }}">
+</head>
+<body>
+  <main class="weather-card" aria-live="polite">
+    <p class="weather-kicker">INFO CUACA</p>
+    <div class="weather-main">
+      <span id="weather-temperature" class="weather-temperature">--°</span>
+      <span id="weather-icon" class="weather-icon" aria-hidden="true">⛅</span>
+    </div>
+    <h1 id="weather-alias" class="weather-alias">Memuat lokasi CCTV...</h1>
+    <p id="weather-description" class="weather-description">Memuat prakiraan BMKG...</p>
+    <div class="weather-metrics">
+      <div>
+        <span class="metric-label">ANGIN</span>
+        <strong id="weather-wind">--</strong>
+      </div>
+      <div>
+        <span class="metric-label">KELEMBAPAN</span>
+        <strong id="weather-humidity">--</strong>
+      </div>
+    </div>
+    <p id="weather-state" class="weather-state" role="status"></p>
+    <footer>SUMBER DATA <strong>BMKG</strong></footer>
+  </main>
+  <script src="{{ url_for('static', filename='weather_display.js') }}"></script>
+</body>
+</html>

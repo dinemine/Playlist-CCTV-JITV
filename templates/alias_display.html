@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Alias CCTV</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='alias_display.css') }}">
+</head>
+<body>
+  <main class="alias-output" aria-live="polite">
+    <div id="alias-name" class="alias-banner">Memuat alias CCTV...</div>
+    <p id="alias-state" class="alias-state" role="status"></p>
+  </main>
+  <script src="{{ url_for('static', filename='alias_display.js') }}"></script>
+</body>
+</html>
